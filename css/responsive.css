@@ -1,0 +1,115 @@
+@media (max-height: 820px) and (min-width: 801px) {
+  header > div {
+    height: 70px;
+  }
+  main {
+    padding: 24px 0;
+  }
+  .heading {
+    margin-bottom: 15px;
+  }
+  aside {
+    margin-top: 59px;
+  }
+  #keys {
+    margin: 20px 0 8px;
+  }
+  footer {
+    padding: 13px 0;
+  }
+}
+@media (max-width: 1000px) {
+  #play {
+    gap: 6%;
+    grid-template-columns: 50% 44%;
+  }
+}
+@media (max-width: 800px) {
+  #play {
+    display: block;
+    max-width: 420px;
+    margin: auto;
+  }
+  aside {
+    margin-top: 24px;
+  }
+  main {
+    padding: 28px 0;
+  }
+  header > div {
+    height: 70px;
+  }
+  .brand {
+    font-size: 26px;
+  }
+  nav {
+    gap: 20px;
+  }
+  .heading {
+    margin-bottom: 15px;
+  }
+  h1 {
+    font-size: 23px;
+  }
+  .stats {
+    padding: 20px 0;
+  }
+  .conflicts {
+    padding: 20px 0;
+  }
+  #keys {
+    margin: 20px 0 8px;
+  }
+  #human {
+    padding-bottom: 20px;
+  }
+  #new {
+    margin-top: 20px;
+  }
+}
+@media (max-width: 600px) {
+  header > div {
+    height: 65px;
+    width: 92%;
+  }
+  .brand {
+    font-size: 21px;
+    letter-spacing: -1px;
+  }
+  nav {
+    font-size: 12px;
+    gap: 13px;
+  }
+  main {
+    padding: 20px 0;
+  }
+  .tools button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .tools svg {
+    width: 16px;
+  }
+  #keys button {
+    min-height: 46px;
+  }
+  .setup,
+  .charts {
+    display: block;
+  }
+  #guide .mini {
+    float: none;
+    margin: 15px auto;
+  }
+  #legend {
+    font-size: 10px;
+  }
+  footer {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

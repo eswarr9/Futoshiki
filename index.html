@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Futoshiki</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/board.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <a href="#play" class="brand">Futoshiki</a>
+        <nav>
+          <a href="#play">Play</a><a href="#compare">Compare</a
+          ><a href="#guide">How to play</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section id="play">
+        <div class="left">
+          <div class="line heading">
+            <h1 id="title"></h1>
+            <label class="difficulty"
+              ><i data-icon="bars"></i
+              ><select aria-label="Difficulty" id="level">
+                <option>Easy</option>
+                <option>Medium</option>
+                <option>Hard</option>
+              </select></label
+            >
+          </div>
+          <div id="board" class="board"></div>
+          <div id="manual">
+            <div id="keys"></div>
+            <div class="tools">
+              <button id="undo" data-icon="undo">Undo</button
+              ><button id="redo" data-icon="redo">Redo</button
+              ><button id="erase" data-icon="erase">Erase</button
+              ><button id="reset" data-icon="reset">Reset</button>
+            </div>
+          </div>
+          <div id="legend" hidden>
+            <span>Trying</span><span>Placed</span><span>Rejected</span
+            ><span>Return</span><span>Pruned</span>
+          </div>
+        </div>
+        <aside>
+          <div class="modes">
+            <button id="user" data-icon="user">User</button
+            ><button id="computer" data-icon="cpu">Computer</button>
+          </div>
+          <div id="human">
+            <div class="stats">
+              <div>
+                <span data-icon="clock">Time</span>
+                <div class="line">
+                  <output id="time"></output
+                  ><button aria-label="Pause game" id="pause"></button>
+                </div>
+              </div>
+              <div>
+                <span data-icon="moves">Moves</span><output id="moves"></output>
+              </div>
+            </div>
+            <label class="line conflicts"
+              >Highlight conflicts<input
+                type="checkbox"
+                role="switch"
+                id="highlight"
+                checked
+            /></label>
+            <div class="pair">
+              <button id="check" data-icon="check">Check</button
+              ><button id="hint" data-icon="hint">Hint</button>
+            </div>
+            <p id="message" role="status"></p>
+          </div>
+          <div id="machine" hidden>
+            <label>Algorithm<select id="algorithm"></select></label>
+            <label
+              >Objective<select id="objective">
+                <option>Solve original puzzle</option>
+                <option>Minimum corrections to progress</option>
+              </select></label
+            >
+            <div class="pair">
+              <button class="primary" id="run">Run</button
+              ><button id="skip">Skip to solution</button>
+            </div>
+            <div class="tools">
+              <button id="restart">Restart</button
+              ><button id="prev">Previous</button><button id="next">Next</button
+              ><button id="clear">Reset</button>
+            </div>
+            <label class="line"
+              >Speed <input type="range" min="1" max="10" value="6" id="speed"
+            /></label>
+            <p id="step"></p>
+            <div id="metrics"></div>
+          </div>
+          <button class="primary" data-icon="plus" id="new">New puzzle</button>
+        </aside>
+      </section>
+      <section hidden id="compare">
+        <h1>Compare algorithms</h1>
+        <div class="setup">
+          <div>
+            <div class="board mini" id="preview"></div>
+            <small id="caption"></small>
+          </div>
+          <div>
+            <label>Puzzle<select id="case"></select></label
+            ><label>Benchmark objective<select id="goal"></select></label>
+            <div class="pair">
+              <button id="bench" class="primary">Run all algorithms</button
+              ><button id="csv" disabled>Export CSV</button>
+            </div>
+          </div>
+        </div>
+        <p>
+          Each playable puzzle has one solution, so every solver must make the
+          same corrections. Try the optimization cases for multiple completions
+          and competing preferences.
+        </p>
+        <div id="results" aria-live="polite"></div>
+        <details>
+          <summary>Measurement guide</summary>
+          <div id="definitions"></div>
+        </details>
+      </section>
+      <section hidden id="guide"></section>
+    </main>
+    <footer>23CSE211 · Design and Analysis of Algorithms</footer>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
